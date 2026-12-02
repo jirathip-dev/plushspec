@@ -1,0 +1,42 @@
+frozen = [".github/workflows/ci.yml"]
+
+[[collect]]
+dir = ".gatekeeper/gates"
+glob = "*.toml"
+
+[[ban]]
+pattern = "import Metal"
+paths = ["Sources/**"]
+reason = "PlushSpec is pure Foundation data and math; rendering belongs in plush-kit or loom"
+
+[[ban]]
+pattern = "import SwiftUI"
+paths = ["Sources/**"]
+reason = "PlushSpec is headless data and math; UI belongs in consuming apps"
+
+[[ban]]
+pattern = "import AVFoundation"
+paths = ["Sources/**"]
+reason = "PlushSpec holds voice parameters only; audio belongs in plush-kit"
+
+[comments]
+policy = "strict"
+
+[[size]]
+paths = ["**/*.swift"]
+exclude = [".build/**"]
+max_file_lines = 300
+max_fn_lines = 60
+
+[[size]]
+paths = ["crates/*/src/**/*.rs", "crates/*/tests/**/*.rs"]
+max_file_lines = 300
+max_fn_lines = 60
+
+[[size]]
+paths = ["Package.swift", "Cargo.toml", "crates/*/Cargo.toml"]
+max_file_lines = 100
+
+[[size]]
+paths = [".github/workflows/*.yml"]
+max_file_lines = 200

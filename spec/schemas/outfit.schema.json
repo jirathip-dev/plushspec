@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jirathip-dev/plushspec/spec/schemas/outfit.schema.json",
+  "title": "PlushOutfit",
+  "description": "Wearable extras for any plush. An outfit may only set footwear, chalk and the shoe colours; it never changes body, face, skeleton, gait or voice.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "display_name",
+    "accessories",
+    "palette"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "id": {
+      "type": "string"
+    },
+    "display_name": {
+      "type": "string"
+    },
+    "accessories": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "footwear": {
+          "enum": [
+            "barefoot",
+            "climbingShoes"
+          ]
+        },
+        "chalk_dust": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "chalk_bucket": {
+          "type": "boolean"
+        }
+      }
+    },
+    "palette": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "shoe_upper": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "shoe_sole": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "shoe_accent": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "minItems": 3,
+          "maxItems": 3
+        }
+      }
+    }
+  }
+}

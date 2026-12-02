@@ -1,0 +1,6 @@
+about = "Swift PlushSpec SDF, lighting, and gait conformance test suite (Rust runs under built-in rust/test)"
+fix = "reconcile spec/MATH.md, spec/fixtures/sdf-conformance-v1.json, and Swift PlushSpec"
+budget_secs = 180
+platform = "macos"
+run = "swift test"
+paths = ["Package.swift", "spec/**", "Sources/**", "Tests/**"]

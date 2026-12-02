@@ -1,0 +1,6 @@
+about = "Apple swift-format strict lint over all Swift sources and tests"
+fix = "run `xcrun swift-format format --in-place --recursive Sources Tests` and resolve any remaining lint warning"
+budget_secs = 30
+platform = "macos"
+run = "xcrun swift-format lint --strict --recursive Sources Tests"
+paths = ["Sources/**/*.swift", "Tests/**/*.swift"]
