@@ -1,0 +1,249 @@
+{
+  "" : {
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushSpec-primary.dia",
+    "emit-module-dependencies" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushSpec-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushSpec-primary-emit-module.dia",
+    "pch" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushSpec-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushSpec-primary.swiftdeps"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/Sources/PlushSpec/Body/BodyEval.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodyEval.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodyEval.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodyEval.dia",
+    "index-unit-output-path" : "/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodyEval.o",
+    "llvm-bc" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodyEval.bc",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodyEval.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodyEval.swiftdeps",
+    "swiftmodule" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodyEval~partial.swiftmodule"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/Sources/PlushSpec/Body/BodyExpr.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodyExpr.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodyExpr.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodyExpr.dia",
+    "index-unit-output-path" : "/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodyExpr.o",
+    "llvm-bc" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodyExpr.bc",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodyExpr.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodyExpr.swiftdeps",
+    "swiftmodule" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodyExpr~partial.swiftmodule"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/Sources/PlushSpec/Body/BodyFunctions.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodyFunctions.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodyFunctions.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodyFunctions.dia",
+    "index-unit-output-path" : "/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodyFunctions.o",
+    "llvm-bc" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodyFunctions.bc",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodyFunctions.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodyFunctions.swiftdeps",
+    "swiftmodule" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodyFunctions~partial.swiftmodule"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/Sources/PlushSpec/Body/BodyMath.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodyMath.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodyMath.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodyMath.dia",
+    "index-unit-output-path" : "/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodyMath.o",
+    "llvm-bc" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodyMath.bc",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodyMath.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodyMath.swiftdeps",
+    "swiftmodule" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodyMath~partial.swiftmodule"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/Sources/PlushSpec/Body/BodyNoise.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodyNoise.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodyNoise.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodyNoise.dia",
+    "index-unit-output-path" : "/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodyNoise.o",
+    "llvm-bc" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodyNoise.bc",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodyNoise.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodyNoise.swiftdeps",
+    "swiftmodule" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodyNoise~partial.swiftmodule"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/Sources/PlushSpec/Body/BodyParser.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodyParser.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodyParser.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodyParser.dia",
+    "index-unit-output-path" : "/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodyParser.o",
+    "llvm-bc" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodyParser.bc",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodyParser.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodyParser.swiftdeps",
+    "swiftmodule" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodyParser~partial.swiftmodule"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/Sources/PlushSpec/Body/BodySample.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodySample.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodySample.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodySample.dia",
+    "index-unit-output-path" : "/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodySample.o",
+    "llvm-bc" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodySample.bc",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodySample.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodySample.swiftdeps",
+    "swiftmodule" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodySample~partial.swiftmodule"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/Sources/PlushSpec/Body/BodyTypes.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodyTypes.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodyTypes.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodyTypes.dia",
+    "index-unit-output-path" : "/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodyTypes.o",
+    "llvm-bc" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodyTypes.bc",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodyTypes.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodyTypes.swiftdeps",
+    "swiftmodule" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodyTypes~partial.swiftmodule"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/Sources/PlushSpec/Body/BodyValue.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodyValue.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodyValue.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodyValue.dia",
+    "index-unit-output-path" : "/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodyValue.o",
+    "llvm-bc" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodyValue.bc",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodyValue.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodyValue.swiftdeps",
+    "swiftmodule" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/BodyValue~partial.swiftmodule"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/Sources/PlushSpec/Body/PlushBody.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushBody.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushBody.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushBody.dia",
+    "index-unit-output-path" : "/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushBody.o",
+    "llvm-bc" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushBody.bc",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushBody.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushBody.swiftdeps",
+    "swiftmodule" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushBody~partial.swiftmodule"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/Sources/PlushSpec/Body/ResolvedBody.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/ResolvedBody.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/ResolvedBody.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/ResolvedBody.dia",
+    "index-unit-output-path" : "/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/ResolvedBody.o",
+    "llvm-bc" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/ResolvedBody.bc",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/ResolvedBody.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/ResolvedBody.swiftdeps",
+    "swiftmodule" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/ResolvedBody~partial.swiftmodule"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/Sources/PlushSpec/PlushCatalog.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushCatalog.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushCatalog.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushCatalog.dia",
+    "index-unit-output-path" : "/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushCatalog.o",
+    "llvm-bc" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushCatalog.bc",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushCatalog.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushCatalog.swiftdeps",
+    "swiftmodule" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushCatalog~partial.swiftmodule"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/Sources/PlushSpec/PlushGait.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushGait.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushGait.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushGait.dia",
+    "index-unit-output-path" : "/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushGait.o",
+    "llvm-bc" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushGait.bc",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushGait.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushGait.swiftdeps",
+    "swiftmodule" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushGait~partial.swiftmodule"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/Sources/PlushSpec/PlushOutfit.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushOutfit.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushOutfit.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushOutfit.dia",
+    "index-unit-output-path" : "/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushOutfit.o",
+    "llvm-bc" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushOutfit.bc",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushOutfit.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushOutfit.swiftdeps",
+    "swiftmodule" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushOutfit~partial.swiftmodule"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/Sources/PlushSpec/PlushParts.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushParts.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushParts.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushParts.dia",
+    "index-unit-output-path" : "/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushParts.o",
+    "llvm-bc" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushParts.bc",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushParts.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushParts.swiftdeps",
+    "swiftmodule" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushParts~partial.swiftmodule"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/Sources/PlushSpec/PlushPrimitive.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushPrimitive.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushPrimitive.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushPrimitive.dia",
+    "index-unit-output-path" : "/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushPrimitive.o",
+    "llvm-bc" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushPrimitive.bc",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushPrimitive.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushPrimitive.swiftdeps",
+    "swiftmodule" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushPrimitive~partial.swiftmodule"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/Sources/PlushSpec/PlushSpec.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushSpec.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushSpec.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushSpec.dia",
+    "index-unit-output-path" : "/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushSpec.o",
+    "llvm-bc" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushSpec.bc",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushSpec.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushSpec.swiftdeps",
+    "swiftmodule" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushSpec~partial.swiftmodule"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/Sources/PlushSpec/Rig/PlushFrame.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushFrame.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushFrame.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushFrame.dia",
+    "index-unit-output-path" : "/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushFrame.o",
+    "llvm-bc" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushFrame.bc",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushFrame.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushFrame.swiftdeps",
+    "swiftmodule" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushFrame~partial.swiftmodule"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/Sources/PlushSpec/Rig/PlushRigPose.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushRigPose.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushRigPose.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushRigPose.dia",
+    "index-unit-output-path" : "/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushRigPose.o",
+    "llvm-bc" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushRigPose.bc",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushRigPose.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushRigPose.swiftdeps",
+    "swiftmodule" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushRigPose~partial.swiftmodule"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/Sources/PlushSpec/Rig/PlushRigSkeleton.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushRigSkeleton.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushRigSkeleton.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushRigSkeleton.dia",
+    "index-unit-output-path" : "/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushRigSkeleton.o",
+    "llvm-bc" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushRigSkeleton.bc",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushRigSkeleton.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushRigSkeleton.swiftdeps",
+    "swiftmodule" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushRigSkeleton~partial.swiftmodule"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/Sources/PlushSpec/Rig/PlushRigSpec.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushRigSpec.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushRigSpec.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushRigSpec.dia",
+    "index-unit-output-path" : "/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushRigSpec.o",
+    "llvm-bc" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushRigSpec.bc",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushRigSpec.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushRigSpec.swiftdeps",
+    "swiftmodule" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/PlushRigSpec~partial.swiftmodule"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/Sources/PlushSpec/SDFMath.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/SDFMath.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/SDFMath.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/SDFMath.dia",
+    "index-unit-output-path" : "/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/SDFMath.o",
+    "llvm-bc" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/SDFMath.bc",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/SDFMath.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/SDFMath.swiftdeps",
+    "swiftmodule" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/SDFMath~partial.swiftmodule"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/Sources/PlushSpec/SceneSpec.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/SceneSpec.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/SceneSpec.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/SceneSpec.dia",
+    "index-unit-output-path" : "/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/SceneSpec.o",
+    "llvm-bc" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/SceneSpec.bc",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/SceneSpec.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/SceneSpec.swiftdeps",
+    "swiftmodule" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/SceneSpec~partial.swiftmodule"
+  },
+  "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/DerivedSources/resource_bundle_accessor.swift" : {
+    "const-values" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/resource_bundle_accessor.swiftconstvalues",
+    "dependencies" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/resource_bundle_accessor.d",
+    "diagnostics" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/resource_bundle_accessor.dia",
+    "index-unit-output-path" : "/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/resource_bundle_accessor.o",
+    "llvm-bc" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/resource_bundle_accessor.bc",
+    "object" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/resource_bundle_accessor.o",
+    "swift-dependencies" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/resource_bundle_accessor.swiftdeps",
+    "swiftmodule" : "/Users/jkmacmini/.local/share/drover/work/plushspec/issue-1/out/Intermediates.noindex/plushspec.build/Debug/PlushSpec-t.build/Objects-normal/arm64/resource_bundle_accessor~partial.swiftmodule"
+  }
+}
