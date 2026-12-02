@@ -196,7 +196,7 @@
         "footwear": {
           "enum": [
             "barefoot",
-            "climbingShoes"
+            "shoes"
           ]
         },
         "crown_tuft": {
@@ -224,14 +224,14 @@
       "type": "object",
       "required": [
         "animalese_pitch_hz",
-        "default_kokoro_voice"
+        "default_tts_voice"
       ],
       "properties": {
         "animalese_pitch_hz": {
           "type": "number",
           "exclusiveMinimum": 0
         },
-        "default_kokoro_voice": {
+        "default_tts_voice": {
           "type": "string",
           "minLength": 1
         }

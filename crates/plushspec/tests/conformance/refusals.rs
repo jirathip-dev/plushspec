@@ -19,7 +19,7 @@ fn outfit_sets_only_wearables_and_keeps_the_body() -> Result<(), Box<dyn Error>>
     let outfit = PlushOutfit::from_json_str(&neutral_outfit_raw()?)?;
     let dressed = base.wearing(&outfit);
 
-    assert_eq!(dressed.accessories.footwear, FootwearStyle::ClimbingShoes);
+    assert_eq!(dressed.accessories.footwear, FootwearStyle::Shoes);
     assert!((dressed.accessories.chalk_dust - 0.4).abs() < f32::EPSILON);
     assert!(dressed.accessories.chalk_bucket);
     assert_eq!(dressed.palette.shoe_accent, Some([0.85, 0.7, 0.5]));

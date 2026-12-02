@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 #[serde(rename_all = "camelCase")]
 pub enum SceneBackdrop {
     Room,
-    Camp,
+    Outdoor,
     Studio,
 }
 

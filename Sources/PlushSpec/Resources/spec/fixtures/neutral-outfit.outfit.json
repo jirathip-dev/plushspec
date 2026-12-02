@@ -3,7 +3,7 @@
   "id": "neutral-trail",
   "display_name": "Trail",
   "accessories": {
-    "footwear": "climbingShoes",
+    "footwear": "shoes",
     "chalk_dust": 0.4,
     "chalk_bucket": true
   },

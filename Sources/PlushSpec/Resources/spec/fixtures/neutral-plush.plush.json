@@ -110,7 +110,7 @@
   },
   "voice": {
     "animalese_pitch_hz": 320.0,
-    "default_kokoro_voice": "neutral_test"
+    "default_tts_voice": "neutral_test"
   },
   "skeleton": {
     "pelvis_y": 0.4,

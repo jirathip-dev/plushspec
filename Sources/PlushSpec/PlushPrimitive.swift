@@ -2,12 +2,12 @@ import Foundation
 
 public enum FootwearStyle: String, Codable, Equatable, Sendable {
   case barefoot
-  case climbingShoes
+  case shoes
 
   public var shaderCode: Float {
     switch self {
     case .barefoot: return 0
-    case .climbingShoes: return 1
+    case .shoes: return 1
     }
   }
 }
@@ -41,11 +41,11 @@ public struct PlushAccessories: Codable, Equatable, Sendable {
 
 public struct PlushVoiceProfile: Codable, Equatable, Sendable {
   public let animalesePitchHz: Double
-  public let defaultKokoroVoice: String
+  public let defaultTTSVoice: String
 
   private enum CodingKeys: String, CodingKey {
     case animalesePitchHz = "animalese_pitch_hz"
-    case defaultKokoroVoice = "default_kokoro_voice"
+    case defaultTTSVoice = "default_tts_voice"
   }
 }
 

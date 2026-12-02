@@ -75,7 +75,7 @@ internal final class PlushSpecDecodingTests: XCTestCase {
     let outfit = try PlushOutfit.decode(from: Data(try loadNeutralOutfitRaw().utf8))
     let dressed = base.wearing(outfit)
 
-    XCTAssertEqual(dressed.accessories.footwear, .climbingShoes)
+    XCTAssertEqual(dressed.accessories.footwear, .shoes)
     XCTAssertEqual(dressed.accessories.chalkDust, 0.4)
     XCTAssertTrue(dressed.accessories.chalkBucket)
     XCTAssertEqual(dressed.palette.shoeAccent, [0.85, 0.7, 0.5])

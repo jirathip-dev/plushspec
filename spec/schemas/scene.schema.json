@@ -28,7 +28,7 @@
     "backdrop": {
       "enum": [
         "room",
-        "camp",
+        "outdoor",
         "studio"
       ]
     },

@@ -30,7 +30,7 @@
         "footwear": {
           "enum": [
             "barefoot",
-            "climbingShoes"
+            "shoes"
           ]
         },
         "chalk_dust": {

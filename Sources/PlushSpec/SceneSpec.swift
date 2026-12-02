@@ -2,13 +2,13 @@ import Foundation
 
 public enum SceneBackdrop: String, Codable, Equatable, Sendable {
   case room
-  case camp
+  case outdoor
   case studio
 
   public var shaderCode: Float {
     switch self {
     case .room: return 0
-    case .camp: return 1
+    case .outdoor: return 1
     case .studio: return 2
     }
   }

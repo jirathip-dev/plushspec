@@ -73,7 +73,7 @@ pub struct PlushTail {
 #[serde(rename_all = "camelCase")]
 pub enum FootwearStyle {
     Barefoot,
-    ClimbingShoes,
+    Shoes,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
@@ -92,7 +92,7 @@ pub struct PlushAccessories {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct PlushVoiceProfile {
     pub animalese_pitch_hz: f64,
-    pub default_kokoro_voice: String,
+    pub default_tts_voice: String,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
