@@ -1,4 +1,0 @@
-module PlushSpec {
-header "PlushSpec-Swift.h"
-export *
-}
