@@ -1,44 +1,5 @@
 import Foundation
 
-public enum FootwearStyle: String, Codable, Equatable, Sendable {
-  case barefoot
-  case shoes
-
-  public var shaderCode: Float {
-    switch self {
-    case .barefoot: return 0
-    case .shoes: return 1
-    }
-  }
-}
-
-public struct PlushAccessories: Codable, Equatable, Sendable {
-  public internal(set) var footwear: FootwearStyle
-  public let crownTuft: Bool
-  public let heartMuzzle: Bool
-  /// 0...1: chalk dust on the hands. Optional in JSON; defaults to 0.
-  public internal(set) var chalkDust: Float
-  /// A chalk bucket on the ground by the right foot. Optional in JSON; defaults to false.
-  public internal(set) var chalkBucket: Bool
-
-  private enum CodingKeys: String, CodingKey {
-    case footwear
-    case crownTuft = "crown_tuft"
-    case heartMuzzle = "heart_muzzle"
-    case chalkDust = "chalk_dust"
-    case chalkBucket = "chalk_bucket"
-  }
-
-  public init(from decoder: Decoder) throws {
-    let c = try decoder.container(keyedBy: CodingKeys.self)
-    self.footwear = try c.decode(FootwearStyle.self, forKey: .footwear)
-    self.crownTuft = try c.decode(Bool.self, forKey: .crownTuft)
-    self.heartMuzzle = try c.decode(Bool.self, forKey: .heartMuzzle)
-    self.chalkDust = try c.decodeIfPresent(Float.self, forKey: .chalkDust) ?? 0
-    self.chalkBucket = try c.decodeIfPresent(Bool.self, forKey: .chalkBucket) ?? false
-  }
-}
-
 public struct PlushVoiceProfile: Codable, Equatable, Sendable {
   public let animalesePitchHz: Double
   public let defaultTTSVoice: String

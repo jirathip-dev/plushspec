@@ -132,15 +132,6 @@ public enum SDFMath {
     }
   }
 
-  public static func evaluatePlush(_ spec: PlushSpec, at p: Vec3) -> Float {
-    var d: Float = 1e9
-    for (idx, primitive) in spec.primitives.enumerated() {
-      let ds = evaluatePrimitive(primitive, at: p)
-      d = (idx == 0) ? ds : smin(d, ds, primitive.sminK)
-    }
-    return d
-  }
-
   public static func acesFilm(_ x: Float) -> Float {
     clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0)
   }

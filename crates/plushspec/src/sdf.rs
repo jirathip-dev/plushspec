@@ -1,4 +1,4 @@
-use crate::types::{PlushPrimitive, PlushSpec, PrimitiveKind};
+use crate::types::{PlushPrimitive, PrimitiveKind};
 use core::ops::Sub;
 
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -176,20 +176,6 @@ pub fn evaluate_primitive(primitive: &PlushPrimitive, p: Vec3) -> f32 {
             primitive.h.unwrap_or(0.5),
         ),
     }
-}
-
-#[must_use]
-pub fn evaluate_plush(spec: &PlushSpec, p: Vec3) -> f32 {
-    let mut dist = 1e9_f32;
-    for (idx, primitive) in spec.primitives.iter().enumerate() {
-        let ds = evaluate_primitive(primitive, p);
-        dist = if idx == 0 {
-            ds
-        } else {
-            smin(dist, ds, primitive.smin_k)
-        };
-    }
-    dist
 }
 
 #[must_use]

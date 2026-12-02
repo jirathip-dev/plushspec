@@ -5,7 +5,7 @@ import XCTest
 internal final class PlushSpecConformanceTests: XCTestCase {
   internal func testPrimitiveAndSminConformance() throws {
     let fixture = try loadFixture()
-    XCTAssertEqual(fixture.schemaVersion, PlushSpec.supportedSchemaVersion)
+    XCTAssertEqual(fixture.schemaVersion, 1)
     let tol = fixture.tolerance
 
     for tc in fixture.primitives {
@@ -18,18 +18,6 @@ internal final class PlushSpecConformanceTests: XCTestCase {
       let actual = SDFMath.smin(tc.a, tc.b, tc.k)
       XCTAssertEqual(
         actual, tc.expected, accuracy: tol, "smin mismatch for (\(tc.a), \(tc.b), k=\(tc.k))")
-    }
-  }
-
-  internal func testPlushPrimitiveTreeConformance() throws {
-    let fixture = try loadFixture()
-    let plush = try loadNeutralPlush()
-    XCTAssertEqual(plush.id, fixture.plushEval.plushID)
-    let tol = fixture.tolerance
-
-    for (i, tc) in fixture.plushEval.cases.enumerated() {
-      let actual = SDFMath.evaluatePlush(plush, at: vec(tc.point))
-      XCTAssertEqual(actual, tc.expectedDistance, accuracy: tol, "Plush eval mismatch at case \(i)")
     }
   }
 

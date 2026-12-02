@@ -58,9 +58,9 @@ internal func decodeOptionalFixedFloatArray<K: CodingKey>(
   return values
 }
 
-/// Versioned data recipe for any plush character, shared between Swift (`plush-kit`) and Rust (`loom`).
+/// A plush character's recipe, schema v2: colours, lighting, voice, gait, rig and body (BODY.md).
 public struct PlushSpec: Codable, Equatable, Identifiable, Sendable {
-  public static let supportedSchemaVersion = 1
+  public static let supportedSchemaVersion = 2
 
   public let schemaVersion: Int
   public let id: String
@@ -69,17 +69,14 @@ public struct PlushSpec: Codable, Equatable, Identifiable, Sendable {
   public let tagline: String
   public internal(set) var palette: PlushPalette
   public let proportions: PlushProportions
-  public let ears: PlushEars
-  public let tail: PlushTail
-  public internal(set) var accessories: PlushAccessories
   public let voice: PlushVoiceProfile
-  public let skeleton: PlushSkeleton
   public let gait: PlushGait
-  public let primitives: [PlushPrimitive]
+  public let rig: PlushRigSpec
+  public internal(set) var body: PlushBody
+  public internal(set) var chalk: Float = 0
 
   private enum CodingKeys: String, CodingKey {
-    case id, species, tagline, palette, proportions, ears, tail, accessories, voice, skeleton, gait
-    case primitives = "shapes"
+    case id, species, tagline, palette, proportions, voice, gait, rig, body
     case schemaVersion = "schema_version"
     case displayName = "display_name"
   }
@@ -89,6 +86,11 @@ public struct PlushSpec: Codable, Equatable, Identifiable, Sendable {
     guard header.schemaVersion == supportedSchemaVersion else {
       throw PlushSpecError.unsupportedSchemaVersion(header.schemaVersion)
     }
-    return try JSONDecoder().decode(PlushSpec.self, from: data)
+    let spec = try JSONDecoder().decode(PlushSpec.self, from: data)
+    _ = try spec.resolvedBody()
+    return spec
   }
+
+  /// The body with every name expanded, parsed and typed.
+  public func resolvedBody() throws -> ResolvedBody { try ResolvedBody(body) }
 }

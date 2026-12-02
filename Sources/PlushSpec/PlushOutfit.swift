@@ -1,38 +1,17 @@
 import Foundation
 
-/// An outfit adds wearable extras to any plush without touching its body.
+/// Wearables for any plush (BODY.md §5): its own body fragment, shoe colours and chalk.
 ///
-/// It may set footwear, chalk and the shoe colours, and nothing else, so polishing
-/// a base plush improves every outfit that plush wears. Unknown keys are refused, so a
-/// body field put in an outfit fails loudly instead of being ignored.
+/// It never sets a body colour, a rig offset or a voice; unknown keys are refused.
 public struct PlushOutfit: Decodable, Equatable, Identifiable, Sendable {
-  public static let supportedSchemaVersion = 1
+  public static let supportedSchemaVersion = 2
 
   public let schemaVersion: Int
   public let id: String
   public let displayName: String
-  public let accessories: Accessories
   public let palette: Palette
-
-  public struct Accessories: Decodable, Equatable, Sendable {
-    public let footwear: FootwearStyle?
-    public let chalkDust: Float?
-    public let chalkBucket: Bool?
-
-    private enum CodingKeys: String, CodingKey, CaseIterable {
-      case footwear
-      case chalkDust = "chalk_dust"
-      case chalkBucket = "chalk_bucket"
-    }
-
-    public init(from decoder: Decoder) throws {
-      try rejectUnknownKeys(in: decoder, allowed: CodingKeys.allCases.map(\.rawValue))
-      let c = try decoder.container(keyedBy: CodingKeys.self)
-      self.footwear = try c.decodeIfPresent(FootwearStyle.self, forKey: .footwear)
-      self.chalkDust = try c.decodeIfPresent(Float.self, forKey: .chalkDust)
-      self.chalkBucket = try c.decodeIfPresent(Bool.self, forKey: .chalkBucket)
-    }
-  }
+  public let chalk: Float?
+  public let body: PlushBody
 
   public struct Palette: Decodable, Equatable, Sendable {
     public let shoeUpper: [Float]?
@@ -55,7 +34,7 @@ public struct PlushOutfit: Decodable, Equatable, Identifiable, Sendable {
   }
 
   private enum CodingKeys: String, CodingKey, CaseIterable {
-    case id, accessories, palette
+    case id, palette, chalk, body
     case schemaVersion = "schema_version"
     case displayName = "display_name"
   }
@@ -66,8 +45,9 @@ public struct PlushOutfit: Decodable, Equatable, Identifiable, Sendable {
     self.schemaVersion = try c.decode(Int.self, forKey: .schemaVersion)
     self.id = try c.decode(String.self, forKey: .id)
     self.displayName = try c.decode(String.self, forKey: .displayName)
-    self.accessories = try c.decode(Accessories.self, forKey: .accessories)
     self.palette = try c.decode(Palette.self, forKey: .palette)
+    self.chalk = try c.decodeIfPresent(Float.self, forKey: .chalk)
+    self.body = try c.decode(PlushBody.self, forKey: .body)
   }
 
   public static func decode(from data: Data) throws -> PlushOutfit {
@@ -80,14 +60,11 @@ public struct PlushOutfit: Decodable, Equatable, Identifiable, Sendable {
 }
 
 extension PlushSpec {
-  /// The same plush wearing `outfit`: fields the outfit sets win, everything else is the base.
+  /// The same plush wearing `outfit`: its body fragment layered on, its shoe colours and chalk.
   public func wearing(_ outfit: PlushOutfit) -> PlushSpec {
     var dressed = self
-    if let footwear = outfit.accessories.footwear { dressed.accessories.footwear = footwear }
-    if let chalkDust = outfit.accessories.chalkDust { dressed.accessories.chalkDust = chalkDust }
-    if let chalkBucket = outfit.accessories.chalkBucket {
-      dressed.accessories.chalkBucket = chalkBucket
-    }
+    dressed.body = body.merged(with: outfit.body)
+    if let chalk = outfit.chalk { dressed.chalk = chalk }
     if let shoeUpper = outfit.palette.shoeUpper { dressed.palette.shoeUpper = shoeUpper }
     if let shoeSole = outfit.palette.shoeSole { dressed.palette.shoeSole = shoeSole }
     if let shoeAccent = outfit.palette.shoeAccent { dressed.palette.shoeAccent = shoeAccent }

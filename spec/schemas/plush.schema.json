@@ -2,7 +2,9 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/jirathip-dev/plushspec/spec/schemas/plush.schema.json",
   "title": "PlushSpec",
+  "description": "A plush recipe, schema v2: rig and body language per BODY.md.",
   "type": "object",
+  "additionalProperties": true,
   "required": [
     "schema_version",
     "id",
@@ -11,18 +13,15 @@
     "tagline",
     "palette",
     "proportions",
-    "ears",
-    "tail",
-    "accessories",
     "voice",
-    "skeleton",
     "gait",
-    "shapes"
+    "rig",
+    "body"
   ],
   "properties": {
     "schema_version": {
       "type": "integer",
-      "const": 1
+      "const": 2
     },
     "id": {
       "type": "string",
@@ -125,101 +124,6 @@
       },
       "additionalProperties": true
     },
-    "ears": {
-      "type": "object",
-      "required": [
-        "style",
-        "anchor",
-        "radii",
-        "droop"
-      ],
-      "properties": {
-        "style": {
-          "enum": [
-            "leaf",
-            "lop",
-            "fox"
-          ]
-        },
-        "anchor": {
-          "$ref": "#/$defs/vec3"
-        },
-        "radii": {
-          "$ref": "#/$defs/vec3"
-        },
-        "droop": {
-          "type": "number"
-        }
-      },
-      "additionalProperties": true
-    },
-    "tail": {
-      "type": "object",
-      "required": [
-        "style",
-        "anchor",
-        "mid",
-        "tip",
-        "radii"
-      ],
-      "properties": {
-        "style": {
-          "enum": [
-            "kangaroo",
-            "pom",
-            "fluffy"
-          ]
-        },
-        "anchor": {
-          "$ref": "#/$defs/vec3"
-        },
-        "mid": {
-          "$ref": "#/$defs/vec3"
-        },
-        "tip": {
-          "$ref": "#/$defs/vec3"
-        },
-        "radii": {
-          "$ref": "#/$defs/vec3"
-        }
-      },
-      "additionalProperties": true
-    },
-    "accessories": {
-      "type": "object",
-      "required": [
-        "footwear",
-        "crown_tuft",
-        "heart_muzzle"
-      ],
-      "properties": {
-        "footwear": {
-          "enum": [
-            "barefoot",
-            "shoes"
-          ]
-        },
-        "crown_tuft": {
-          "type": "boolean"
-        },
-        "heart_muzzle": {
-          "type": "boolean"
-        },
-        "chalk_dust": {
-          "type": "number",
-          "minimum": 0,
-          "maximum": 1,
-          "default": 0,
-          "description": "Chalk dust on the hands, 0 to 1."
-        },
-        "chalk_bucket": {
-          "type": "boolean",
-          "default": false,
-          "description": "A chalk bucket on the ground by the right foot."
-        }
-      },
-      "additionalProperties": true
-    },
     "voice": {
       "type": "object",
       "required": [
@@ -234,38 +138,6 @@
         "default_tts_voice": {
           "type": "string",
           "minLength": 1
-        }
-      },
-      "additionalProperties": true
-    },
-    "skeleton": {
-      "type": "object",
-      "required": [
-        "pelvis_y",
-        "torso_top_y",
-        "head_y",
-        "shoulder_x",
-        "hip_x",
-        "tail_base_z"
-      ],
-      "properties": {
-        "pelvis_y": {
-          "type": "number"
-        },
-        "torso_top_y": {
-          "type": "number"
-        },
-        "head_y": {
-          "type": "number"
-        },
-        "shoulder_x": {
-          "type": "number"
-        },
-        "hip_x": {
-          "type": "number"
-        },
-        "tail_base_z": {
-          "type": "number"
         }
       },
       "additionalProperties": true
@@ -314,170 +186,128 @@
       },
       "additionalProperties": true
     },
-    "shapes": {
-      "type": "array",
-      "minItems": 1,
-      "items": {
-        "type": "object",
-        "required": [
-          "id",
-          "kind",
-          "smin_k",
-          "material"
-        ],
-        "properties": {
-          "id": {
-            "type": "string",
-            "minLength": 1
-          },
-          "kind": {
-            "enum": [
-              "sphere",
-              "ellipsoid",
-              "roundBox",
-              "capsule",
-              "roundCone",
-              "cylinder"
-            ]
-          },
-          "center": {
-            "$ref": "#/$defs/vec3"
-          },
-          "radii": {
-            "$ref": "#/$defs/vec3"
-          },
-          "half_extents": {
-            "$ref": "#/$defs/vec3"
-          },
-          "a": {
-            "$ref": "#/$defs/vec3"
-          },
-          "b": {
-            "$ref": "#/$defs/vec3"
-          },
-          "r": {
-            "type": "number"
-          },
-          "r1": {
-            "type": "number"
-          },
-          "r2": {
-            "type": "number"
-          },
-          "h": {
-            "type": "number"
-          },
-          "smin_k": {
-            "type": "number",
-            "minimum": 0
-          },
-          "material": {
-            "type": "string",
-            "minLength": 1
+    "rig": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "BODY.md \u00a71.",
+      "required": [
+        "hips",
+        "head",
+        "shoulder",
+        "upper_arm",
+        "forearm",
+        "arm_root",
+        "hip_joint",
+        "knee",
+        "ankle",
+        "tail_root",
+        "tail",
+        "lie"
+      ],
+      "properties": {
+        "hips": {
+          "$ref": "#/$defs/vec3"
+        },
+        "head": {
+          "$ref": "#/$defs/vec3"
+        },
+        "shoulder": {
+          "$ref": "#/$defs/vec3"
+        },
+        "arm_root": {
+          "$ref": "#/$defs/vec3"
+        },
+        "hip_joint": {
+          "$ref": "#/$defs/vec3"
+        },
+        "knee": {
+          "$ref": "#/$defs/vec3"
+        },
+        "ankle": {
+          "$ref": "#/$defs/vec3"
+        },
+        "tail_root": {
+          "$ref": "#/$defs/vec3"
+        },
+        "upper_arm": {
+          "type": "number"
+        },
+        "forearm": {
+          "type": "number"
+        },
+        "tail": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 4,
+            "maxItems": 4
           }
         },
-        "allOf": [
-          {
-            "if": {
-              "properties": {
-                "kind": {
-                  "const": "sphere"
-                }
-              }
+        "lie": {
+          "type": "object",
+          "required": [
+            "offset",
+            "roll"
+          ],
+          "properties": {
+            "offset": {
+              "$ref": "#/$defs/vec3"
             },
-            "then": {
-              "required": [
-                "center",
-                "r"
-              ]
-            }
-          },
-          {
-            "if": {
-              "properties": {
-                "kind": {
-                  "const": "ellipsoid"
-                }
-              }
-            },
-            "then": {
-              "required": [
-                "center",
-                "radii"
-              ]
-            }
-          },
-          {
-            "if": {
-              "properties": {
-                "kind": {
-                  "const": "roundBox"
-                }
-              }
-            },
-            "then": {
-              "required": [
-                "center",
-                "half_extents",
-                "r"
-              ]
-            }
-          },
-          {
-            "if": {
-              "properties": {
-                "kind": {
-                  "const": "capsule"
-                }
-              }
-            },
-            "then": {
-              "required": [
-                "a",
-                "b",
-                "r"
-              ]
-            }
-          },
-          {
-            "if": {
-              "properties": {
-                "kind": {
-                  "const": "roundCone"
-                }
-              }
-            },
-            "then": {
-              "required": [
-                "a",
-                "b",
-                "r1",
-                "r2"
-              ]
-            }
-          },
-          {
-            "if": {
-              "properties": {
-                "kind": {
-                  "const": "cylinder"
-                }
-              }
-            },
-            "then": {
-              "required": [
-                "center",
-                "r",
-                "h"
-              ]
+            "roll": {
+              "type": "number"
             }
           }
-        ],
-        "additionalProperties": true
+        },
+        "marks": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "bone",
+              "points"
+            ],
+            "properties": {
+              "bone": {
+                "type": "string"
+              },
+              "points": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/vec3"
+                }
+              },
+              "scale": {
+                "type": "number"
+              },
+              "directions": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/vec3"
+                }
+              },
+              "radii": {
+                "$ref": "#/$defs/vec3"
+              }
+            }
+          }
+        },
+        "bound": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
       }
+    },
+    "body": {
+      "$ref": "#/$defs/body"
     }
   },
-  "additionalProperties": true,
   "$defs": {
     "vec3": {
       "type": "array",
@@ -496,6 +326,217 @@
       },
       "minItems": 3,
       "maxItems": 3
+    },
+    "space": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bone"
+      ],
+      "properties": {
+        "bone": {
+          "type": "string",
+          "description": "root, hips, head, leg.S, shin.S or shoe.S (S may be {side})."
+        },
+        "scale": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "let": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "type": "string",
+            "minLength": 1,
+            "description": "A body-language expression (BODY.md \u00a73)."
+          }
+        ],
+        "minItems": 2,
+        "maxItems": 2
+      }
+    },
+    "part": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "material",
+        "d"
+      ],
+      "properties": {
+        "material": {
+          "type": "string",
+          "minLength": 1
+        },
+        "d": {
+          "type": "string",
+          "minLength": 1,
+          "description": "A body-language expression (BODY.md \u00a73)."
+        },
+        "when": {
+          "type": "string",
+          "minLength": 1,
+          "description": "A body-language expression (BODY.md \u00a73)."
+        },
+        "layer": {
+          "type": "number"
+        }
+      }
+    },
+    "rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "set"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "when": {
+          "type": "string",
+          "minLength": 1,
+          "description": "A body-language expression (BODY.md \u00a73)."
+        },
+        "sides": {
+          "type": "boolean"
+        },
+        "set": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "alb": {
+              "type": "string",
+              "minLength": 1,
+              "description": "A body-language expression (BODY.md \u00a73)."
+            },
+            "spec": {
+              "type": "string",
+              "minLength": 1,
+              "description": "A body-language expression (BODY.md \u00a73)."
+            },
+            "gloss": {
+              "type": "string",
+              "minLength": 1,
+              "description": "A body-language expression (BODY.md \u00a73)."
+            },
+            "wrap": {
+              "type": "string",
+              "minLength": 1,
+              "description": "A body-language expression (BODY.md \u00a73)."
+            },
+            "sheen": {
+              "type": "string",
+              "minLength": 1,
+              "description": "A body-language expression (BODY.md \u00a73)."
+            },
+            "emit": {
+              "type": "string",
+              "minLength": 1,
+              "description": "A body-language expression (BODY.md \u00a73)."
+            }
+          }
+        }
+      }
+    },
+    "paint": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "base": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "alb": {
+              "type": "string",
+              "minLength": 1,
+              "description": "A body-language expression (BODY.md \u00a73)."
+            },
+            "spec": {
+              "type": "string",
+              "minLength": 1,
+              "description": "A body-language expression (BODY.md \u00a73)."
+            },
+            "gloss": {
+              "type": "string",
+              "minLength": 1,
+              "description": "A body-language expression (BODY.md \u00a73)."
+            },
+            "wrap": {
+              "type": "string",
+              "minLength": 1,
+              "description": "A body-language expression (BODY.md \u00a73)."
+            },
+            "sheen": {
+              "type": "string",
+              "minLength": 1,
+              "description": "A body-language expression (BODY.md \u00a73)."
+            },
+            "emit": {
+              "type": "string",
+              "minLength": 1,
+              "description": "A body-language expression (BODY.md \u00a73)."
+            }
+          }
+        },
+        "let": {
+          "$ref": "#/$defs/let"
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/rule"
+          }
+        }
+      }
+    },
+    "body": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "BODY.md \u00a73\u20134.",
+      "properties": {
+        "spaces": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/space"
+          }
+        },
+        "let": {
+          "$ref": "#/$defs/let"
+        },
+        "parts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/part"
+          }
+        },
+        "materials": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "paint": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/paint"
+          }
+        },
+        "bound": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/vec3"
+          }
+        }
+      }
     }
   }
 }

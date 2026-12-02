@@ -7,14 +7,12 @@ internal struct ConformanceFixture: Decodable {
   internal let tolerance: Float
   internal let primitives: [PrimitiveCase]
   internal let smin: [SminCase]
-  internal let plushEval: PlushEvalSuite
   internal let lighting: [LightingCase]
   internal let gait: [GaitCase]
 
   private enum CodingKeys: String, CodingKey {
     case tolerance, primitives, smin, lighting, gait
     case schemaVersion = "schema_version"
-    case plushEval = "plush_eval"
   }
 
   internal struct PrimitiveCase: Decodable {
@@ -35,26 +33,6 @@ internal struct ConformanceFixture: Decodable {
     internal let b: Float
     internal let k: Float
     internal let expected: Float
-  }
-
-  internal struct PlushEvalSuite: Decodable {
-    internal let plushID: String
-    internal let cases: [PointCase]
-
-    private enum CodingKeys: String, CodingKey {
-      case cases
-      case plushID = "plush_id"
-    }
-  }
-
-  internal struct PointCase: Decodable {
-    internal let point: [Float]
-    internal let expectedDistance: Float
-
-    private enum CodingKeys: String, CodingKey {
-      case point
-      case expectedDistance = "expected_distance"
-    }
   }
 
   internal struct LightingCase: Decodable {

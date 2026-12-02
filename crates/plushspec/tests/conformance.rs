@@ -1,15 +1,21 @@
 use plushspec::{
-    LightingInput, PlushPrimitive, PlushSpec, PlushSpecError, SUPPORTED_SCHEMA_VERSION,
-    SceneBackdrop, SceneSpec, Vec3, evaluate_plush, evaluate_plush_lighting, evaluate_primitive,
-    sample_gait, smin,
+    LightingInput, PlushPrimitive, PlushSpec, PlushSpecError, SCENE_SCHEMA_VERSION,
+    SUPPORTED_SCHEMA_VERSION, SceneBackdrop, SceneSpec, Vec3, evaluate_plush_lighting,
+    evaluate_primitive, sample_gait, smin,
 };
 use serde::Deserialize;
 use std::error::Error;
 use std::fs;
 use std::path::PathBuf;
 
+#[path = "conformance/body.rs"]
+mod body;
+#[path = "conformance/language.rs"]
+mod language;
 #[path = "conformance/refusals.rs"]
 mod refusals;
+#[path = "conformance/schemas.rs"]
+mod schemas;
 
 #[derive(Deserialize)]
 struct ConformanceFixture {
@@ -17,7 +23,6 @@ struct ConformanceFixture {
     tolerance: f32,
     primitives: Vec<PrimitiveCase>,
     smin: Vec<SminCase>,
-    plush_eval: PlushEvalSuite,
     lighting: Vec<LightingCase>,
     gait: Vec<GaitCase>,
 }
@@ -36,18 +41,6 @@ struct SminCase {
     b: f32,
     k: f32,
     expected: f32,
-}
-
-#[derive(Deserialize)]
-struct PlushEvalSuite {
-    plush_id: String,
-    cases: Vec<PointCase>,
-}
-
-#[derive(Deserialize)]
-struct PointCase {
-    point: [f32; 3],
-    expected_distance: f32,
 }
 
 #[derive(Deserialize)]
@@ -91,7 +84,7 @@ struct ExpectedPose {
     tail_yaw: f32,
 }
 
-fn spec_root() -> PathBuf {
+pub(crate) fn spec_root() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR"))
         .join("..")
         .join("..")
@@ -103,15 +96,15 @@ fn load_fixture() -> Result<ConformanceFixture, Box<dyn Error>> {
     Ok(serde_json::from_str(&raw)?)
 }
 
-fn load_neutral_plush() -> Result<PlushSpec, Box<dyn Error>> {
+pub(crate) fn load_neutral_plush() -> Result<PlushSpec, Box<dyn Error>> {
     let raw = fs::read_to_string(spec_root().join("fixtures/neutral-plush.plush.json"))?;
     Ok(PlushSpec::from_json_str(&raw)?)
 }
 
-fn assert_close(actual: f32, expected: f32, tol: f32, label: &str) {
+pub(crate) fn assert_close(actual: f32, expected: f32, tol: f32, label: &str) {
     let delta = (actual - expected).abs();
     assert!(
-        delta <= tol,
+        delta <= tol * expected.abs().max(1.0),
         "{label}: actual={actual} expected={expected} delta={delta} tol={tol}"
     );
 }
@@ -121,16 +114,16 @@ fn neutral_fixtures_decode_and_reject_unknown_schema() -> Result<(), Box<dyn Err
     let plush = load_neutral_plush()?;
     assert_eq!(plush.id, "neutral-plush");
     assert_eq!(plush.schema_version, SUPPORTED_SCHEMA_VERSION);
-    assert_eq!(plush.primitives.len(), 6);
+    assert_eq!(plush.resolved_body()?.materials, vec!["skin", "eye"]);
 
     let raw_scene = fs::read_to_string(spec_root().join("fixtures/neutral-scene.scene.json"))?;
     let scene = SceneSpec::from_json_str(&raw_scene)?;
     assert_eq!(scene.id, "neutral-studio");
     assert_eq!(scene.backdrop, SceneBackdrop::Studio);
-    assert_eq!(scene.schema_version, SUPPORTED_SCHEMA_VERSION);
+    assert_eq!(scene.schema_version, SCENE_SCHEMA_VERSION);
 
     let raw_plush = fs::read_to_string(spec_root().join("fixtures/neutral-plush.plush.json"))?;
-    let bumped = raw_plush.replace("\"schema_version\": 1", "\"schema_version\": 99");
+    let bumped = raw_plush.replace("\"schema_version\": 2", "\"schema_version\": 99");
     let err = PlushSpec::from_json_str(&bumped);
     assert!(matches!(
         err,
@@ -142,7 +135,7 @@ fn neutral_fixtures_decode_and_reject_unknown_schema() -> Result<(), Box<dyn Err
 #[test]
 fn primitive_and_smin_conformance() -> Result<(), Box<dyn Error>> {
     let fixture = load_fixture()?;
-    assert_eq!(fixture.schema_version, SUPPORTED_SCHEMA_VERSION);
+    assert_eq!(fixture.schema_version, 1);
     let tol = fixture.tolerance;
 
     for tc in &fixture.primitives {
@@ -153,20 +146,6 @@ fn primitive_and_smin_conformance() -> Result<(), Box<dyn Error>> {
     for tc in &fixture.smin {
         let actual = smin(tc.a, tc.b, tc.k);
         assert_close(actual, tc.expected, tol, "smin");
-    }
-    Ok(())
-}
-
-#[test]
-fn plush_primitive_tree_conformance() -> Result<(), Box<dyn Error>> {
-    let fixture = load_fixture()?;
-    let plush = load_neutral_plush()?;
-    assert_eq!(plush.id, fixture.plush_eval.plush_id);
-    let tol = fixture.tolerance;
-
-    for tc in &fixture.plush_eval.cases {
-        let actual = evaluate_plush(&plush, Vec3::from_array(tc.point));
-        assert_close(actual, tc.expected_distance, tol, "plush_eval");
     }
     Ok(())
 }

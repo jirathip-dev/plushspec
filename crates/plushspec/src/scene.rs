@@ -1,4 +1,4 @@
-use crate::error::{PlushSpecError, check_schema_version};
+use crate::error::{PlushSpecError, SCENE_SCHEMA_VERSION, check_schema_version};
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -50,7 +50,7 @@ pub struct SceneSpec {
 impl SceneSpec {
     /// Decodes a `SceneSpec` JSON payload, checking `schema_version` before full decoding.
     pub fn from_json_str(input: &str) -> Result<Self, PlushSpecError> {
-        check_schema_version(input)?;
+        check_schema_version(input, SCENE_SCHEMA_VERSION)?;
         Ok(serde_json::from_str(input)?)
     }
 }

@@ -282,59 +282,6 @@
       "expected": 0.02
     }
   ],
-  "plush_eval": {
-    "plush_id": "neutral-plush",
-    "cases": [
-      {
-        "point": [
-          0.0,
-          0.15,
-          0.0
-        ],
-        "expected_distance": -0.15
-      },
-      {
-        "point": [
-          0.0,
-          0.65,
-          0.0
-        ],
-        "expected_distance": -0.26
-      },
-      {
-        "point": [
-          0.0,
-          1.38,
-          0.45
-        ],
-        "expected_distance": -0.0395841
-      },
-      {
-        "point": [
-          -0.45,
-          0.7,
-          0.05
-        ],
-        "expected_distance": -0.0826186
-      },
-      {
-        "point": [
-          0.0,
-          0.38,
-          -0.5
-        ],
-        "expected_distance": -0.0546437
-      },
-      {
-        "point": [
-          0.75,
-          1.65,
-          0.85
-        ],
-        "expected_distance": 0.7567292
-      }
-    ]
-  },
   "lighting": [
     {
       "name": "neutral_all_on_day",

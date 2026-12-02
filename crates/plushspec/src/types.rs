@@ -1,4 +1,8 @@
+use crate::body::BodyError;
+use crate::body::model::PlushBody;
+use crate::body::resolve::ResolvedBody;
 use crate::error::check_schema_version;
+use crate::rig::PlushRigSpec;
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -36,73 +40,10 @@ pub struct PlushProportions {
     pub rim_strength: f32,
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub enum EarStyle {
-    Leaf,
-    Lop,
-    Fox,
-}
-
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-pub struct PlushEars {
-    pub style: EarStyle,
-    pub anchor: [f32; 3],
-    pub radii: [f32; 3],
-    pub droop: f32,
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub enum TailStyle {
-    Kangaroo,
-    Pom,
-    Fluffy,
-}
-
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-pub struct PlushTail {
-    pub style: TailStyle,
-    pub anchor: [f32; 3],
-    pub mid: [f32; 3],
-    pub tip: [f32; 3],
-    pub radii: [f32; 3],
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub enum FootwearStyle {
-    Barefoot,
-    Shoes,
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
-pub struct PlushAccessories {
-    pub footwear: FootwearStyle,
-    pub crown_tuft: bool,
-    pub heart_muzzle: bool,
-    /// 0..=1: chalk dust on the hands. Optional in JSON; defaults to 0.
-    #[serde(default)]
-    pub chalk_dust: f32,
-    /// A chalk bucket on the ground by the right foot. Optional in JSON; defaults to false.
-    #[serde(default)]
-    pub chalk_bucket: bool,
-}
-
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct PlushVoiceProfile {
     pub animalese_pitch_hz: f64,
     pub default_tts_voice: String,
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
-pub struct PlushSkeleton {
-    pub pelvis_y: f32,
-    pub torso_top_y: f32,
-    pub head_y: f32,
-    pub shoulder_x: f32,
-    pub hip_x: f32,
-    pub tail_base_z: f32,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
@@ -191,6 +132,7 @@ impl PlushPrimitive {
     }
 }
 
+/// A plush character's recipe, schema v2: colours, lighting, voice, gait, rig and body (BODY.md).
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct PlushSpec {
     pub schema_version: u32,
@@ -200,57 +142,51 @@ pub struct PlushSpec {
     pub tagline: String,
     pub palette: PlushPalette,
     pub proportions: PlushProportions,
-    pub ears: PlushEars,
-    pub tail: PlushTail,
-    pub accessories: PlushAccessories,
     pub voice: PlushVoiceProfile,
-    pub skeleton: PlushSkeleton,
     pub gait: PlushGait,
-    #[serde(rename = "shapes")]
-    pub primitives: Vec<PlushPrimitive>,
+    pub rig: PlushRigSpec,
+    pub body: PlushBody,
+    #[serde(skip)]
+    pub chalk: f32,
 }
 
 impl PlushSpec {
-    /// Decodes a `PlushSpec` JSON payload, checking `schema_version` before full decoding and validating primitive fields.
+    /// Decodes a recipe, checking `schema_version` first and resolving its body.
     pub fn from_json_str(input: &str) -> Result<Self, PlushSpecError> {
-        check_schema_version(input)?;
+        check_schema_version(input, SUPPORTED_SCHEMA_VERSION)?;
         let spec: Self = serde_json::from_str(input)?;
-        for primitive in &spec.primitives {
-            primitive.validate()?;
-        }
+        spec.resolved_body()?;
         Ok(spec)
     }
-}
 
-pub use crate::error::{PlushSpecError, SUPPORTED_SCHEMA_VERSION};
-pub use crate::outfit::{OutfitAccessories, OutfitPalette, PlushOutfit};
-pub use crate::scene::{
-    SceneBackdrop, SceneCameraSpec, SceneLightingSpec, SceneSpec, SceneWaypoint,
-};
+    /// The body with every name expanded, parsed and typed.
+    pub fn resolved_body(&self) -> Result<ResolvedBody, BodyError> {
+        ResolvedBody::new(&self.body)
+    }
 
-impl PlushSpec {
-    /// The same plush wearing `outfit`: fields the outfit sets win, everything else is the base.
+    /// The same plush wearing `outfit`: its body fragment layered on, its shoe colours and chalk.
     #[must_use]
     pub fn wearing(&self, outfit: &PlushOutfit) -> Self {
         let mut dressed = self.clone();
-        if let Some(footwear) = outfit.accessories.footwear {
-            dressed.accessories.footwear = footwear;
+        dressed.body = self.body.merged(&outfit.body);
+        if let Some(chalk) = outfit.chalk {
+            dressed.chalk = chalk;
         }
-        if let Some(chalk_dust) = outfit.accessories.chalk_dust {
-            dressed.accessories.chalk_dust = chalk_dust;
+        if let Some(c) = outfit.palette.shoe_upper {
+            dressed.palette.shoe_upper = c;
         }
-        if let Some(chalk_bucket) = outfit.accessories.chalk_bucket {
-            dressed.accessories.chalk_bucket = chalk_bucket;
+        if let Some(c) = outfit.palette.shoe_sole {
+            dressed.palette.shoe_sole = c;
         }
-        if let Some(shoe_upper) = outfit.palette.shoe_upper {
-            dressed.palette.shoe_upper = shoe_upper;
-        }
-        if let Some(shoe_sole) = outfit.palette.shoe_sole {
-            dressed.palette.shoe_sole = shoe_sole;
-        }
-        if let Some(shoe_accent) = outfit.palette.shoe_accent {
-            dressed.palette.shoe_accent = Some(shoe_accent);
+        if let Some(c) = outfit.palette.shoe_accent {
+            dressed.palette.shoe_accent = Some(c);
         }
         dressed
     }
 }
+
+pub use crate::error::{PlushSpecError, SCENE_SCHEMA_VERSION, SUPPORTED_SCHEMA_VERSION};
+pub use crate::outfit::{OutfitPalette, PlushOutfit};
+pub use crate::scene::{
+    SceneBackdrop, SceneCameraSpec, SceneLightingSpec, SceneSpec, SceneWaypoint,
+};
