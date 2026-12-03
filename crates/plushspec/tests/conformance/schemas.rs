@@ -41,6 +41,15 @@ impl Checker<'_> {
             return fail("enum");
         }
         bounds(s, v, at)?;
+        if let Some(list) = s.get("oneOf").and_then(Value::as_array)
+            && list
+                .iter()
+                .filter(|sub| self.check(sub, v, at).is_ok())
+                .count()
+                != 1
+        {
+            return fail("not exactly one of oneOf");
+        }
         if let Some(o) = v.as_object() {
             self.object(s, o, at)?;
         }
@@ -138,6 +147,40 @@ fn fixtures_match_their_schemas() -> Result<(), Box<dyn Error>> {
         validate(&s, &json(&format!("fixtures/{fixture}"))?)
             .map_err(|e| format!("{fixture}: {e}"))?;
     }
+    Ok(())
+}
+
+#[test]
+fn primitive_fixtures_cover_every_kind_and_match_the_schema() -> Result<(), Box<dyn Error>> {
+    let schema = json("schemas/primitive.schema.json")?;
+    let fixture = json("fixtures/sdf-conformance-v1.json")?;
+    let cases = fixture
+        .get("primitives")
+        .and_then(Value::as_array)
+        .ok_or("primitives")?;
+    let mut seen = Vec::new();
+    for case in cases {
+        let shape = case.get("shape").ok_or("shape")?;
+        validate(&schema, shape)
+            .map_err(|e| format!("{}: {e}", case.get("name").unwrap_or(shape)))?;
+        seen.extend(shape.get("kind").cloned());
+    }
+    let kinds = schema
+        .pointer("/properties/kind/enum")
+        .and_then(Value::as_array)
+        .ok_or("kind enum")?;
+    for kind in kinds {
+        assert!(seen.contains(kind), "no fixture for {kind}");
+    }
+    let mut sphere = cases
+        .first()
+        .and_then(|c| c.get("shape"))
+        .cloned()
+        .ok_or("first shape")?;
+    sphere.as_object_mut().ok_or("shape")?.remove("r");
+    assert!(validate(&schema, &sphere).is_err(), "a sphere needs r");
+    set(&mut sphere, "", "kind", "torus".into())?;
+    assert!(validate(&schema, &sphere).is_err(), "unknown kind");
     Ok(())
 }
 

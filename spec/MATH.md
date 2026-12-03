@@ -30,6 +30,10 @@ smin(a, b, k) = mix(b, a, h) - k * h * (1.0 - h)
 ```
 Where `mix(x, y, t) = x * (1.0 - t) + y * t`. If `k <= 0`, returns `min(a, b)`.
 
+`k` is the blend width in metres: where `|a - b| >= k` the result is plain `min(a, b)`; closer than that the
+surfaces fillet, and at `a = b` the result sits `k / 4` below `min(a, b)`. Each join (a primitive's `smin_k`,
+or a body-language `smin` call) carries its own `k`.
+
 ## 2b. Reading Files: Versions and Unknown Keys
 
 - **Version first.** A reader decodes only `schema_version` before anything else. Plush and outfit files must be version `2` and scene files version `1`; any other value is refused as an unsupported version, whatever the rest of the file holds. A negative or non-integer version is malformed JSON.
