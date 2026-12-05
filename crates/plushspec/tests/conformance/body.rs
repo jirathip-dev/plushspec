@@ -178,3 +178,29 @@ fn noise_matches_fixture() -> Result<(), Box<dyn Error>> {
     }
     Ok(())
 }
+
+#[test]
+fn neutral_head_sits_on_the_body() -> Result<(), Box<dyn Error>> {
+    let mut plush = load_neutral_plush()?;
+    plush.body.parts = vec![plushspec::PlushPart {
+        material: "skin".into(),
+        d: "max(torso, head_all)".into(),
+        when: None,
+        layer: None,
+    }];
+    let body = plush.resolved_body()?;
+    let sk = plush
+        .rig
+        .skeleton(&plushspec::PlushRigPose::default(), 0.0, 0.0);
+    let (hips, head) = (sk.hips.origin, sk.head.origin);
+    let mut overlap = f32::MAX;
+    let mut along = 0.0_f32;
+    while along <= 1.0 {
+        let point = [0, 1, 2].map(|axis| hips[axis] + (head[axis] - hips[axis]) * along);
+        let sample = body.sample(point, &sk, &plush.palette, &BodyChannels::default())?;
+        overlap = overlap.min(sample.distance);
+        along += 0.01;
+    }
+    assert!(overlap <= 0.0, "head and torso gap {overlap}");
+    Ok(())
+}
